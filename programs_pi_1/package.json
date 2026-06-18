@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.11",
+    "request": "^2.88.2",
+    "request-promise": "^4.2.6",
+    "sha256": "^0.2.0",
+    "uuid": "^13.0.0"
+  },
+  "scripts": {
+    "start": "PEERS=http://172.25.81.51:60002,http://172.25.85.119:60003 RR_MINING=1 nodemon blockchain/dev/networkNode.js 60001 http://172.25.85.121:60001"
+  }
+}

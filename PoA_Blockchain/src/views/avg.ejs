@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SNS연구실-온습도 평균</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .nanum-gothic-regular {
+        font-family: 'Nanum Gothic', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .metric-value {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+    </style>
+  </head>
+  <body class="nanum-gothic-regular">
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+      crossorigin="anonymous"
+    ></script>
+
+    <div class="container">
+      <nav class="navbar navbar-expand-md border-bottom my-3">
+        <div class="container-fluid">
+          <div class="d-flex justify-content-between col-md-3 mb-1">
+            <a class="navbar-brand" href="/">
+              <img src="http://sns.gachon.ac.kr/images/logo.png" alt="logo" class="img-fluid" />
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarToggler"
+              aria-controls="navbarToggler"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+          <div
+            class="container collapse navbar-collapse col-12 ms-5 justify-content-end"
+            id="navbarToggler"
+          >
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  랩소개
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/lab/info">About LAB</a></li>
+                  <li><a class="dropdown-item" href="/lab/member">멤버</a></li>
+                  <li><a class="dropdown-item" href="/lab/field">연구분야</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  연구성과
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/research/project">연구과제</a></li>
+                  <li><a class="dropdown-item" href="/research/paper">연구논문</a></li>
+                  <li><a class="dropdown-item" href="/research/prototype">시작품</a></li>
+                  <li><a class="dropdown-item" href="/research/patent">지적재산권</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  소식
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/board/notice">공지사항</a></li>
+                  <li><a class="dropdown-item" href="/board/newspick">뉴스픽</a></li>
+                  <li><a class="dropdown-item" href="/board/news">랩소식지</a></li>
+                  <li><a class="dropdown-item" href="/board/archieve">랩자료실</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  SNS서비스
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/service/password">암호AI분석</a></li>
+                  <li><a class="dropdown-item" href="/service/chatbot">Chat bot</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  연구실 온습도
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/status">노드 상태</a></li>
+                  <li><a class="dropdown-item" href="/blockList">블록 리스트</a></li>
+                  <li><a class="dropdown-item" href="/transactionList">측정 리스트</a></li>
+                  <li><a class="dropdown-item" href="/avg">평균</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  지원
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/apply/info">지원</a></li>
+                  <li><a class="dropdown-item" href="/apply/preview">프리뷰</a></li>
+                </ul>
+              </li>
+            </ul>
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a href="/auth/login" class="nav-link text-dark">로그인</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container my-4">
+      <div class="border-start border-primary ps-3 mb-3" style="border-width: 5px !important">
+        <h1 class="m-0">평균 (최근 <span id="window-min"><%= minutes %></span>분)</h1>
+        <div class="text-muted mt-1">
+          실시간 폴링: <span id="poll-interval">5</span>초 / 마지막 갱신:
+          <span id="updated-at">-</span>
+        </div>
+        <div class="text-muted mt-1">
+          구간: <span id="from-str"><%= fromStr %></span> ~ <span id="now-str"><%= nowStr %></span>
+        </div>
+      </div>
+
+      <!-- 5/10/20분 버튼 -->
+      <div class="btn-group mb-3" role="group" aria-label="window buttons">
+        <a
+          href="/avg?window=5"
+          class="btn <%= minutes === 5 ? 'btn-primary' : 'btn-outline-primary' %>"
+          >5분</a
+        >
+        <a
+          href="/avg?window=10"
+          class="btn <%= minutes === 10 ? 'btn-primary' : 'btn-outline-primary' %>"
+          >10분</a
+        >
+        <a
+          href="/avg?window=20"
+          class="btn <%= minutes === 20 ? 'btn-primary' : 'btn-outline-primary' %>"
+          >20분</a
+        >
+      </div>
+
+      <!-- 요약 카드 -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="text-muted">평균 온도(°C)</div>
+              <div id="avg-temp" class="metric-value">
+                <%= (typeof avgTemp === 'number') ? avgTemp.toFixed(2) : '-' %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="text-muted">평균 습도(%)</div>
+              <div id="avg-hum" class="metric-value">
+                <%= (typeof avgHum === 'number') ? avgHum.toFixed(2) : '-' %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="text-muted">표본 수(n)</div>
+              <div id="count" class="metric-value"><%= count %></div>
+            </div>
+          </div>
+        </div>
+          <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted">평균 블록 생성시간(totalMs)</div>
+        <div id="avg-block-totalms" class="metric-value">
+          <%= (typeof avgBlockTotalMs === 'number') ? (Math.round(avgBlockTotalMs) + ' ms') : '-' %>
+        </div>
+        <div class="text-muted mt-2">
+          표본 블록 수: <span id="block-count"><%= (typeof blockCount === 'number') ? blockCount : 0 %></span>
+          / perf 포함: <span id="block-perf-count"><%= (typeof blockPerfCount === 'number') ? blockPerfCount : 0 %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+      </div>
+
+      <!-- 표 (최근 데이터) -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 190px">측정 시각</th>
+              <th style="width: 190px">블록 시각</th>
+              <th style="width: 90px" class="text-end">온도(°C)</th>
+              <th style="width: 90px" class="text-end">습도(%)</th>
+              <th style="width: 170px">센서</th>
+              <th>TxID</th>
+            </tr>
+          </thead>
+
+          <tbody id="avg-rows">
+            <% rows.forEach(function(r){ %>
+            <tr>
+              <td class="text-muted"><%= r.measuredAtStr %></td>
+              <td class="text-muted"><%= r.blockTimeStr %></td>
+              <td class="text-end"><%= (r.temp_c ?? '-') %></td>
+              <td class="text-end"><%= (r.hum ?? '-') %></td>
+              <td><%= r.sender %></td>
+              <td><code><%= r.transactionId %></code></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      // transactionList.ejs 스타일과 동일한 느낌으로 폴링
+      const POLL_MS = 5000;
+      const minutes = <%= minutes %>;
+      document.getElementById('poll-interval').textContent = String(POLL_MS / 1000);
+
+      function escapeHtml(s) {
+        return String(s)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#039;');
+      }
+
+      function renderRows(rows) {
+        const body = document.getElementById('avg-rows');
+        const html = (rows || []).map(r => `
+          <tr>
+            <td class="text-muted">${escapeHtml(r.measuredAtStr || '')}</td>
+            <td class="text-muted">${escapeHtml(r.blockTimeStr || '')}</td>
+            <td class="text-end">${(typeof r.temp_c === 'number') ? r.temp_c : '-'}</td>
+            <td class="text-end">${(typeof r.hum === 'number') ? r.hum : '-'}</td>
+            <td>${escapeHtml(r.sender || '')}</td>
+            <td><code>${escapeHtml(r.transactionId || '(no-id)')}</code></td>
+          </tr>
+        `).join('');
+        body.innerHTML = html;
+      }
+
+      async function refresh() {
+        try {
+          const res = await fetch(`/api/avg?window=${minutes}&limit=200`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          const data = await res.json();
+
+          document.getElementById('window-min').textContent = String(data.minutes ?? minutes);
+          document.getElementById('avg-temp').textContent =
+            (typeof data.avgTemp === 'number') ? data.avgTemp.toFixed(2) : '-';
+          document.getElementById('avg-hum').textContent =
+            (typeof data.avgHum === 'number') ? data.avgHum.toFixed(2) : '-';
+          document.getElementById('count').textContent = String(data.count ?? 0);
+
+          document.getElementById('from-str').textContent = data.fromStr ?? '';
+          document.getElementById('now-str').textContent = data.nowStr ?? '';
+
+          document.getElementById('avg-block-totalms').textContent =
+  (typeof data.avgBlockTotalMs === 'number') ? (Math.round(data.avgBlockTotalMs) + ' ms') : '-';
+document.getElementById('block-count').textContent = String(data.blockCount ?? 0);
+document.getElementById('block-perf-count').textContent = String(data.blockPerfCount ?? 0);
+
+          renderRows(Array.isArray(data.rows) ? data.rows : []);
+
+          document.getElementById('updated-at').textContent =
+            new Date().toLocaleString('ko-KR');
+
+        } catch (e) {
+          // 조용히 실패(네트워크/노드 잠깐 죽어도 페이지가 멈추지 않게)
+          document.getElementById('updated-at').textContent =
+            '갱신 실패: ' + (e?.message || String(e));
+        }
+      }
+
+      refresh();
+      setInterval(refresh, POLL_MS);
+    </script>
+
+    <div>
+      <footer
+        class="d-flex flex-wrap justify-content-center align-items-center py-3 mt-4 border-top"
+      >
+        <p class="col-md-8 text-body-secondary text-center">
+          © 2024 Smart Network Service Lab. all rights reserved.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

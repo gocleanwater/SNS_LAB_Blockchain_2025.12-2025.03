@@ -1,0 +1,936 @@
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SNS연구실</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .nanum-gothic-regular {
+        font-family: 'Nanum Gothic', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+      crossorigin="anonymous"
+    ></script>
+
+    <div class="container">
+      <nav class="navbar navbar-expand-md border-bottom my-3">
+        <div class="container-fluid">
+          <div class="d-flex justify-content-between col-md-3 mb-1">
+            <a class="navbar-brand" href="/">
+              <img src="http://sns.gachon.ac.kr/images/logo.png" alt="logo" class="img-fluid" />
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarToggler"
+              aria-controls="navbarToggler"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+          <div
+            class="container collapse navbar-collapse col-12 ms-5 justify-content-end"
+            id="navbarToggler"
+          >
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  랩소개
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/lab/info">About LAB</a></li>
+                  <li><a class="dropdown-item" href="/lab/member">멤버</a></li>
+                  <li><a class="dropdown-item" href="/lab/field">연구분야</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  연구성과
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/research/project">연구과제</a></li>
+                  <li><a class="dropdown-item" href="/research/paper">연구논문</a></li>
+                  <li><a class="dropdown-item" href="/research/prototype">시작품</a></li>
+                  <li><a class="dropdown-item" href="/research/patent">지적재산권</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  소식
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/board/notice">공지사항</a></li>
+                  <li><a class="dropdown-item" href="/board/newspick">뉴스픽</a></li>
+                  <li><a class="dropdown-item" href="/board/news">랩소식지</a></li>
+                  <li><a class="dropdown-item" href="/board/archieve">랩자료실</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  SNS서비스
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/service/password">암호AI분석</a></li>
+                  <li><a class="dropdown-item" href="/service/chatbot">Chat bot</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  연구실 온습도
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/status">노드 상태</a></li>
+                  <li><a class="dropdown-item" href="/blockList">블록 리스트</a></li>
+                  <li><a class="dropdown-item" href="/transactionList">측정 리스트</a></li>
+                  <li><a class="dropdown-item" href="/avg">평균</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  지원
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/apply/info">지원</a></li>
+                  <li><a class="dropdown-item" href="/apply/preview">프리뷰</a></li>
+                </ul>
+              </li>
+            </ul>
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a href="/auth/login" class="nav-link text-dark">로그인</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <script>
+      $(document).ready(function () {
+        // Activate Carousel with a specified interval
+        $('#carouselExample').carousel({
+          interval: 3000, // 3 seconds
+        });
+      });
+    </script>
+    <section class="hero-section">
+      <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="false">
+        <div class="carousel-inner">
+          <div
+            class="carousel-item"
+            data-bs-interval="3000"
+            style="
+              background: url('https://www.gachon.ac.kr/gachon_VR/image/26.png');
+              background-size: cover;
+            "
+          >
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-md-6">
+                  <br /><br /><br />
+                  <div class="hero-text" style="font-size: 3rem; line-height: 1.2; color: white">
+                    <span style="color: skyblue">S</span>mart <br />
+                    <span style="color: skyblue">N</span>etwork <br />
+                    <span style="color: skyblue">S</span>ervice <br />
+                    LAB <br /><br /><br />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <p
+                    class="hero-subtext nanum-gothic-regular"
+                    style="
+                      font-size: 1.1rem;
+                      border-left: 5px solid #007bff;
+                      padding-left: 15px;
+                      color: white;
+                    "
+                  >
+                    The SNS Lab at Gachon University operates under the guidance of Prof. Byung Mun
+                    Lee. Our primary focus lies in areas such as AIoT, on-device small language
+                    models (sLLM), applications of deep learning-based AI, and IoT security and
+                    blockchain. We are dedicated to research and development in these cutting-edge
+                    fields.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="carousel-item active"
+            data-bs-interval="3000"
+            style="
+              background: url('https://www.gachon.ac.kr/CrossEditor/binary/images/000168/C_%EA%B0%80%EC%B2%9C%EB%8C%80%ED%95%99%EA%B5%90_%EC%A0%84%EA%B2%BD%EC%82%AC%EC%A7%84_240524.jpg');
+              background-size: cover;
+            "
+          >
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-md-6">
+                  <br /><br /><br />
+                  <div class="hero-text" style="font-size: 3rem; line-height: 1.2; color: white">
+                    <span style="color: skyblue">S</span>mart <br />
+                    <span style="color: skyblue">N</span>etwork <br />
+                    <span style="color: skyblue">S</span>ervice <br />
+                    LAB <br /><br /><br />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <p
+                    class="hero-subtext nanum-gothic-regular"
+                    style="
+                      font-size: 1.1rem;
+                      border-left: 5px solid #007bff;
+                      padding-left: 15px;
+                      color: white;
+                    "
+                  >
+                    The SNS Lab at Gachon University operates under the guidance of Prof. Byung Mun
+                    Lee. Our primary focus lies in areas such as AIoT, on-device small language
+                    models (sLLM), applications of deep learning-based AI, and IoT security and
+                    blockchain. We are dedicated to research and development in these cutting-edge
+                    fields.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselExampleInterval"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselExampleInterval"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .notice-link {
+        display: block;
+        text-decoration: none;
+        color: #333;
+        transition: background-color 0.3s;
+        padding: 5px;
+      }
+
+      .notice-item {
+        border-bottom: 1px solid #ccc;
+      }
+
+      .notice-item:hover {
+        background-color: #f0f0f0;
+      }
+    </style>
+
+    <section id="about" class="about">
+      <div class="container mt-5" data-aos="fade-up">
+        <div class="row">
+          <div class="col-lg-5 order-1 order-lg-2" data-aos="fade-left" data-aos-delay="100">
+            <img src="http://sns.gachon.ac.kr/images/main2.jpg" class="img-fluid" alt="" />
+          </div>
+          <div class="col-lg-7 pt-4 pt-lg-0 order-2 order-lg-1 content">
+            <br />
+            <h3 class="font-weight-bold nanum-gothic-regular">
+              SNS Lab은 ICT(컴퓨터, 네트워크기술)를 여러 분야에 적용하는 서비스 기술을 연구하고
+              있습니다.
+            </h3>
+            <br />
+            <h5 class="nanum-gothic-regular">
+              특히 차세대 의료IT(유헬스) 분야와 웨어러블 디바이스 컴퓨팅 분야에 주력하고 있으며,
+              세부 연구분야는 아래와 같습니다.
+            </h5>
+            <br />
+
+            <h5>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-check2-circle text-primary nanum-gothic-regular"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0z"
+                ></path>
+                <path
+                  d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0l7-7z"
+                ></path>
+              </svg>
+              Smart Services
+              <br />
+            </h5>
+            <h5>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-check2-circle text-primary nanum-gothic-regular"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0z"
+                ></path>
+                <path
+                  d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0l7-7z"
+                ></path>
+              </svg>
+              IoT Network Protocols
+              <br />
+            </h5>
+            <h5>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-check2-circle text-primary nanum-gothic-regular"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0z"
+                ></path>
+                <path
+                  d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0l7-7z"
+                ></path>
+              </svg>
+              AI Agent Security &amp; BlockChain
+              <br />
+            </h5>
+            <h5>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-check2-circle text-primary nanum-gothic-regular"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0z"
+                ></path>
+                <path
+                  d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0l7-7z"
+                ></path>
+              </svg>
+              AIoT Smart Sensors
+              <br />
+            </h5>
+          </div>
+        </div>
+        <hr class="my-5" />
+      </div>
+    </section>
+    <main class="container mt-5">
+      <div class="row mb-2">
+        <div class="col-md-6">
+          <div
+            class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative"
+          >
+            <div class="col p-4 d-flex flex-column position-static">
+              <h3 class="mb-4 text-center">공지사항</h3>
+              <strong class="d-inline-block mb-0 text-primary-emphasis mt-0">
+                <a href="/board/notice" class="text-dark float-end" style="text-decoration: none"
+                  >더보기 +</a
+                >
+              </strong>
+              <hr class="my-1" />
+              <p class="card-text mb-auto"></p>
+              <div class="d-flex justify-content-between notice-item">
+                <a href="/board/notice/info?info=10" class="notice-link">
+                  <label for="nameInput" class="form-label">
+                    <span class="me-3 fw-bold">2024.04.19</span>
+                    <span>PII 기반 비밀번호 보안성 평가 설문조사</span>
+                  </label>
+                </a>
+              </div>
+
+              <div class="d-flex justify-content-between notice-item">
+                <a href="/board/notice/info?info=9" class="notice-link">
+                  <label for="nameInput" class="form-label">
+                    <span class="me-3 fw-bold">2024.03.14</span>
+                    <span>SNS LAB 홈페이지가 새롭게 개설되었습니다.</span>
+                  </label>
+                </a>
+              </div>
+
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div
+            class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative"
+          >
+            <div class="col p-4 d-flex flex-column position-static">
+              <h3 class="mb-4 text-center">뉴스픽</h3>
+              <strong class="d-inline-block mb-0 text-primary-emphasis mt-0">
+                <a href="/board/newspick" class="text-dark float-end" style="text-decoration: none"
+                  >더보기 +</a
+                >
+              </strong>
+              <hr class="my-1" />
+              <p class="mb-auto"></p>
+              <div class="d-flex justify-content-between notice-item newspick-hover">
+                <a href="/board/newspick/info?info=41" class="notice-link">
+                  <label for="nameInput" class="form-label">
+                    <span class="me-3 fw-bold">2024.05.02</span>
+                    <span>英 PSTI 법 개정 "IoT 제조사, 제품 출시 때 기본 비밀번호 사용 금지"</span>
+                  </label>
+                </a>
+              </div>
+
+              <div class="d-flex justify-content-between notice-item newspick-hover">
+                <a href="/board/newspick/info?info=40" class="notice-link">
+                  <label for="nameInput" class="form-label">
+                    <span class="me-3 fw-bold">2024.05.02</span>
+                    <span>MS가 바라본 AI 기술의 미래?</span>
+                  </label>
+                </a>
+              </div>
+
+              <div class="d-flex justify-content-between notice-item newspick-hover">
+                <a href="/board/newspick/info?info=39" class="notice-link">
+                  <label for="nameInput" class="form-label">
+                    <span class="me-3 fw-bold">2024.04.30</span>
+                    <span>더 똑똑하고 더 안전하게…스마트팩토리 넘어서는 철강업계</span>
+                  </label>
+                </a>
+              </div>
+
+              <div class="d-flex justify-content-between notice-item newspick-hover">
+                <a href="/board/newspick/info?info=38" class="notice-link">
+                  <label for="nameInput" class="form-label">
+                    <span class="me-3 fw-bold">2024.04.30</span>
+                    <span>아이폰에 챗GPT 탑재되나… 애플, 오픈 AI와 논의 재개</span>
+                  </label>
+                </a>
+              </div>
+
+              <div class="d-flex justify-content-between notice-item newspick-hover">
+                <a href="/board/newspick/info?info=37" class="notice-link">
+                  <label for="nameInput" class="form-label">
+                    <span class="me-3 fw-bold">2024.04.02</span>
+                    <span>관악구, 장애인전용주차구역 IoT 도입후 불법주차 97% ↓</span>
+                  </label>
+                </a>
+              </div>
+
+              <p></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="pt-4 pb-5" style="background-size: cover; background-position: center">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="container">
+              <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 justify-content-center">
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2024-2024
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        디바이스 기반의 상담 및 돌봄용 생성형 AI 모델에 관한 연구
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2023-2026
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        감정분석 기반의 학생상담용 생성형 AI 모델 연구
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2023-2025
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        수면자세 분석용 딥러닝 모델 개발
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2022-2023
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        통합인증서비스를 위한 딥러닝 기반의 비밀번호 보안강도 평가엔진
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card flex-grow-1"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: #007bff;
+                    "
+                  >
+                    <div class="card-body text-center d-flex flex-column">
+                      <h4 class="fw-bold"><br /></h4>
+                      <h2 class="fw-bold">LAB<br /></h2>
+                      <h2 class="fw-bold">PROJECT</h2>
+                      <h4 class="fw-bold"><br /></h4>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2021-2022
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        시설물(CCTV)의 장애관리를 위한 충격감지용 통합제어기 개발
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2020-2022
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        공공 CCTV시설관리를 위한 블록체인기반의 함체디바이스 플랫폼 개발
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2020-2022
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        AIoT기반의 비접촉 스마트 모바일 출입보안 시스템 개발
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2019-2021
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        생체신호 센서를 이용한 스마트 수면케어 안대와 수면관리 플랫폼 개발
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2019-2020
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        IP CCTV선로 단선 및 카메라불량 테스터기 개발
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2018-2019
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        스마트 공장을 위한 인공지능형 제습건조 자율제어 시스템 개발
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                  <div
+                    class="card"
+                    style="
+                      background-color: #ffffff;
+                      border-radius: 20px;
+                      box-shadow: 0 0 10px rgba(126, 126, 151, 0.144),
+                        0 0 40px rgba(88, 88, 92, 0.5), 0 0 80px rgba(108, 108, 110, 0.7);
+                      color: black;
+                    "
+                  >
+                    <div class="card-body text-left d-flex flex-column">
+                      <div class="mb-4">
+                        <i class="bi bi-collection" style="font-size: 2reWm"></i>
+                      </div>
+                      <h5 class="card-title mb-3 text-center fw-bold" style="font-size: 1.2rem">
+                        2018-2020
+                      </h5>
+                      <h5
+                        class="card-title mb-3 text-center fw-bold"
+                        style="
+                          font-size: 1.2rem;
+                          min-height: 60px;
+                          display: -webkit-box;
+                          -webkit-line-clamp: 3;
+                          -webkit-box-orient: vertical;
+                          overflow: hidden;
+                        "
+                      >
+                        스마트홈에서 수면건강서비스를 위한 인공지능 수면케어 시스템 개발
+                      </h5>
+                      <br />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div>
+      <footer
+        class="d-flex flex-wrap justify-content-center align-items-center py-3 mt-4 border-top"
+      >
+        <p class="col-md-8 text-body-secondary text-center">
+          © 2024 Smart Network Service Lab. all rights reserved.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

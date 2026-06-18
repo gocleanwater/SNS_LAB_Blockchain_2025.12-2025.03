@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SNS연구실-노드 상태</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .nanum-gothic-regular {
+        font-family: 'Nanum Gothic', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+      crossorigin="anonymous"
+    ></script>
+
+    <div class="container">
+      <nav class="navbar navbar-expand-md border-bottom my-3">
+        <div class="container-fluid">
+          <div class="d-flex justify-content-between col-md-3 mb-1">
+            <a class="navbar-brand" href="/">
+              <img src="http://sns.gachon.ac.kr/images/logo.png" alt="logo" class="img-fluid" />
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarToggler"
+              aria-controls="navbarToggler"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+          <div
+            class="container collapse navbar-collapse col-12 ms-5 justify-content-end"
+            id="navbarToggler"
+          >
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  랩소개
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/lab/info">About LAB</a></li>
+                  <li><a class="dropdown-item" href="/lab/member">멤버</a></li>
+                  <li><a class="dropdown-item" href="/lab/field">연구분야</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  연구성과
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/research/project">연구과제</a></li>
+                  <li><a class="dropdown-item" href="/research/paper">연구논문</a></li>
+                  <li><a class="dropdown-item" href="/research/prototype">시작품</a></li>
+                  <li><a class="dropdown-item" href="/research/patent">지적재산권</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  소식
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/board/notice">공지사항</a></li>
+                  <li><a class="dropdown-item" href="/board/newspick">뉴스픽</a></li>
+                  <li><a class="dropdown-item" href="/board/news">랩소식지</a></li>
+                  <li><a class="dropdown-item" href="/board/archieve">랩자료실</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  SNS서비스
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/service/password">암호AI분석</a></li>
+                  <li><a class="dropdown-item" href="/service/chatbot">Chat bot</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  연구실 온습도
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/status">노드 상태</a></li>
+                  <li><a class="dropdown-item" href="/blockList">블록 리스트</a></li>
+                  <li><a class="dropdown-item" href="/transactionList">측정 리스트</a></li>
+                  <li><a class="dropdown-item" href="/avg">평균</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  지원
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/apply/info">지원</a></li>
+                  <li><a class="dropdown-item" href="/apply/preview">프리뷰</a></li>
+                </ul>
+              </li>
+            </ul>
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a href="/auth/login" class="nav-link text-dark">로그인</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container my-4">
+      <div class="border-start border-primary ps-3 mb-3" style="border-width: 5px !important">
+        <h1 class="m-0">측정 리스트</h1>
+        <div class="text-muted mt-1">
+          실시간 폴링: <span id="poll-interval">5</span>초 / 마지막 갱신:
+          <span id="updated-at">-</span>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th style="width: 190px">블록 시각</th>
+              <th style="width: 90px" class="text-end">블록#</th>
+              <th style="width: 110px" class="text-end">온도(℃)</th>
+              <th style="width: 110px" class="text-end">습도(%)</th>
+              <th style="width: 170px">Sender</th>
+              <th style="width: 190px">Recipient</th>
+              <th>TX ID</th>
+            </tr>
+          </thead>
+
+          <tbody id="tx-body">
+            <% txs.forEach(function(t){ %>
+            <tr data-txid="<%= t.transactionId %>">
+              <td class="text-muted blockTimeStr"><%= t.blockTimeStr %></td>
+              <td class="text-end blockIndex"><%= t.blockIndex %></td>
+              <td class="text-end temp"><%= (t.temp_c ?? '-') %></td>
+              <td class="text-end hum"><%= (t.hum ?? '-') %></td>
+              <td class="sender"><%= t.sender %></td>
+              <td class="recipient"><%= t.recipient %></td>
+              <td class="id-cell"><code class="txid"><%= t.transactionId %></code></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+        <div class="modal fade" id="auditModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">트랜잭션 무결성 검사</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="auditSummary" class="fw-bold mb-2">-</div>
+            <pre id="auditDetail" class="bg-light p-3 rounded" style="white-space: pre-wrap"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const POLL_MS = 5000;
+      document.getElementById('poll-interval').textContent = String(POLL_MS / 1000);
+
+      function escapeHtml(s) {
+        return String(s)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#039;');
+      }
+
+      function renderRows(txs) {
+        const body = document.getElementById('tx-body');
+        const html = txs
+          .map(
+            (t) => `
+          <tr data-txid="${escapeHtml(t.transactionId)}">
+            <td class="text-muted blockTimeStr">${escapeHtml(t.blockTimeStr ?? '')}</td>
+            <td class="text-end blockIndex">${escapeHtml(t.blockIndex ?? '')}</td>
+            <td class="text-end temp">${escapeHtml(t.temp_c ?? '-')}</td>
+            <td class="text-end hum">${escapeHtml(t.hum ?? '-')}</td>
+            <td class="sender">${escapeHtml(t.sender ?? '')}</td>
+            <td class="recipient">${escapeHtml(t.recipient ?? '')}</td>
+            <td class="id-cell"><code class="txid">${escapeHtml(t.transactionId ?? '')}</code></td>
+          </tr>
+        `
+          )
+          .join('');
+        body.innerHTML = html;
+      }
+
+      async function refresh() {
+        try {
+          const res = await fetch('/api/transactions?limit=200', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          const data = await res.json();
+          const txs = Array.isArray(data.txs) ? data.txs : [];
+          renderRows(txs);
+
+          document.getElementById('updated-at').textContent =
+            data.updatedAt ?? new Date().toLocaleString('ko-KR');
+        } catch (e) {
+          console.error('refresh failed:', e);
+        }
+      }
+
+      refresh();
+      setInterval(refresh, POLL_MS);
+
+      // 무결성 검사
+      const auditModalEl = document.getElementById('auditModal');
+      const auditSummaryEl = document.getElementById('auditSummary');
+      const auditDetailEl = document.getElementById('auditDetail');
+      const auditModal = auditModalEl ? new bootstrap.Modal(auditModalEl) : null;
+
+      // 폴링 때문에 행이 계속 교체되므로 이벤트 위임이 안전
+      document.getElementById('tx-body').addEventListener('click', async (e) => {
+        const tr = e.target.closest('tr[data-txid]');
+        if (!tr) return;
+
+        const txid = tr.dataset.txid;
+        if (!txid) return;
+
+        // 클릭 강조
+        document.querySelectorAll('#tx-body tr').forEach((x) => x.classList.remove('table-active'));
+        tr.classList.add('table-active');
+
+        try {
+          auditSummaryEl.textContent = '검사 중...';
+          auditDetailEl.textContent = '';
+          auditModal?.show();
+
+          const res = await fetch('/audit?txid=' + encodeURIComponent(txid) + '&prefix=1', {
+            cache: 'no-store',
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            auditSummaryEl.textContent = '❌ 검사 실패(요청 오류)';
+            auditDetailEl.textContent = JSON.stringify(data, null, 2);
+            return;
+          }
+
+          auditSummaryEl.textContent = data.ok
+            ? '✅ 적법함(무결성 OK)'
+            : '❌ 부적법함(무결성 깨짐)';
+          auditDetailEl.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          auditSummaryEl.textContent = '❌ 서버/네트워크 오류';
+          auditDetailEl.textContent = String(err?.message || err);
+        }
+      });
+    </script>
+    <div>
+      <footer
+        class="d-flex flex-wrap justify-content-center align-items-center py-3 mt-4 border-top"
+      >
+        <p class="col-md-8 text-body-secondary text-center">
+          © 2024 Smart Network Service Lab. all rights reserved.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

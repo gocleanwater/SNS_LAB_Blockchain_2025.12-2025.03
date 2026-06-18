@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SNS연구실-노드 상태</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .nanum-gothic-regular {
+        font-family: 'Nanum Gothic', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+      crossorigin="anonymous"
+    ></script>
+
+    <div class="container">
+      <nav class="navbar navbar-expand-md border-bottom my-3">
+        <div class="container-fluid">
+          <div class="d-flex justify-content-between col-md-3 mb-1">
+            <a class="navbar-brand" href="/">
+              <img src="http://sns.gachon.ac.kr/images/logo.png" alt="logo" class="img-fluid" />
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarToggler"
+              aria-controls="navbarToggler"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+          </div>
+          <div
+            class="container collapse navbar-collapse col-12 ms-5 justify-content-end"
+            id="navbarToggler"
+          >
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  랩소개
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/lab/info">About LAB</a></li>
+                  <li><a class="dropdown-item" href="/lab/member">멤버</a></li>
+                  <li><a class="dropdown-item" href="/lab/field">연구분야</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  연구성과
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/research/project">연구과제</a></li>
+                  <li><a class="dropdown-item" href="/research/paper">연구논문</a></li>
+                  <li><a class="dropdown-item" href="/research/prototype">시작품</a></li>
+                  <li><a class="dropdown-item" href="/research/patent">지적재산권</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  소식
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/board/notice">공지사항</a></li>
+                  <li><a class="dropdown-item" href="/board/newspick">뉴스픽</a></li>
+                  <li><a class="dropdown-item" href="/board/news">랩소식지</a></li>
+                  <li><a class="dropdown-item" href="/board/archieve">랩자료실</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  SNS서비스
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/service/password">암호AI분석</a></li>
+                  <li><a class="dropdown-item" href="/service/chatbot">Chat bot</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  연구실 온습도
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/status">노드 상태</a></li>
+                  <li><a class="dropdown-item" href="/blockList">블록 리스트</a></li>
+                  <li><a class="dropdown-item" href="/transactionList">측정 리스트</a></li>
+                  <li><a class="dropdown-item" href="/avg">평균</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle text-primary"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  지원
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="/apply/info">지원</a></li>
+                  <li><a class="dropdown-item" href="/apply/preview">프리뷰</a></li>
+                </ul>
+              </li>
+            </ul>
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a href="/auth/login" class="nav-link text-dark">로그인</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container my-4">
+      <div
+        class="border-start border-primary ps-3 mb-4 d-flex align-items-start justify-content-between"
+        style="border-width: 5px !important"
+      >
+        <div>
+          <h1 class="m-0">노드 상태</h1>
+          <div class="text-muted mt-1">실시간 폴링: <span id="poll-interval">7</span>초</div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button id="btn-consensus" class="btn btn-outline-primary btn-sm">
+            노드 동기화 (consensus)
+          </button>
+          <span id="consensus-msg" class="small text-muted align-self-center"></span>
+        </div>
+      </div>
+
+      <div class="row g-3" id="nodes">
+        <% nodes.forEach(function(n){ %>
+        <div class="col-md-4">
+          <div class="card shadow-sm" data-url="<%= n.url %>">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <h5 class="card-title mb-2"><%= n.url %></h5>
+
+                <% if (n.ok) { %>
+                <span class="badge text-bg-success status-badge">UP</span>
+                <% } else { %>
+                <span class="badge text-bg-danger status-badge">DOWN</span>
+                <% } %>
+              </div>
+
+              <div class="small">
+                <div>Chain length: <b class="chain-length"><%= n.chainLength %></b></div>
+                <div>Pending tx: <b class="pending-count"><%= n.pendingCount %></b></div>
+                <div class="mt-2">
+                  Last hash:
+                  <div class="hash text-muted last-hash"><%= n.lastHash %></div>
+                </div>
+
+                <% if (!n.ok) { %>
+                <div class="text-danger mt-2 error"><%= n.error %></div>
+                <% } else { %>
+                <div class="text-danger mt-2 error d-none"></div>
+                <% } %>
+
+                <div class="mt-2">
+                  <small class="text-secondary"
+                    >Updated: <span class="updated-at"><%= n.updatedAt %></span></small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <script>
+      const POLL_MS = 7000;
+      document.getElementById('poll-interval').textContent = String(POLL_MS / 1000);
+
+      function setText(el, text) {
+        if (!el) return;
+        el.textContent = text;
+      }
+
+      function setBadge(card, ok) {
+        const badge = card.querySelector('.status-badge');
+        if (!badge) return;
+
+        if (ok) {
+          badge.textContent = 'UP';
+          badge.className = 'badge text-bg-success status-badge';
+        } else {
+          badge.textContent = 'DOWN';
+          badge.className = 'badge text-bg-danger status-badge';
+        }
+      }
+
+      function setError(card, ok, msg) {
+        const err = card.querySelector('.error');
+        if (!err) return;
+
+        if (ok) {
+          err.textContent = '';
+          err.classList.add('d-none');
+        } else {
+          err.textContent = msg || '(error)';
+          err.classList.remove('d-none');
+        }
+      }
+
+      async function refresh() {
+        try {
+          const res = await fetch('/api/status', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          const data = await res.json();
+          const nodes = Array.isArray(data.nodes) ? data.nodes : [];
+
+          // 화면의 카드들 찾아서 url 기준으로 매칭
+          const cards = document.querySelectorAll('#nodes .card[data-url]');
+          const map = new Map();
+          nodes.forEach((n) => map.set(n.url, n));
+
+          cards.forEach((card) => {
+            const url = card.dataset.url;
+            const n = map.get(url);
+            if (!n) return;
+
+            setBadge(card, !!n.ok);
+            setText(card.querySelector('.chain-length'), String(n.chainLength ?? 0));
+            setText(card.querySelector('.pending-count'), String(n.pendingCount ?? 0));
+            setText(card.querySelector('.last-hash'), String(n.lastHash ?? '(none)'));
+            setText(card.querySelector('.updated-at'), String(n.updatedAt ?? ''));
+            setError(card, !!n.ok, n.error);
+          });
+        } catch (e) {
+          // 전체가 실패해도 페이지는 살아있게(조용히)
+          console.error('refresh failed:', e);
+        }
+      }
+
+      async function runConsensus() {
+        const btn = document.getElementById('btn-consensus');
+        const msg = document.getElementById('consensus-msg');
+
+        btn.disabled = true;
+        msg.textContent = '동기화 요청 중...';
+
+        try {
+          const res = await fetch('/api/consensus', { method: 'POST' });
+          const data = await res.json();
+
+          if (!res.ok) throw new Error(data?.error || 'HTTP ' + res.status);
+
+          msg.textContent = `완료: ${data.summary}`;
+          // 동기화 끝나면 상태도 즉시 갱신
+          await refresh();
+        } catch (e) {
+          msg.textContent = '실패: ' + e.message;
+        } finally {
+          setTimeout(() => (msg.textContent = ''), 4000);
+          btn.disabled = false;
+        }
+      }
+
+      // 자동 consensus 주기(폴링과 맞추거나 더 길게 추천)
+      const AUTO_CONSENSUS_MS = 30000; // 예: 30초마다 (추천: 30~60초)
+
+      // runConsensus가 이미 btn.disabled로 중복을 막긴 하는데,
+      // 자동 호출까지 섞이면 더 안전하게 '락'을 추가
+      let consensusRunning = false;
+
+      async function runConsensusAuto() {
+        if (consensusRunning) return;
+        consensusRunning = true;
+
+        try {
+          await runConsensus(); // 기존 함수 재사용
+        } finally {
+          consensusRunning = false;
+        }
+      }
+
+      document.getElementById('btn-consensus').addEventListener('click', runConsensus);
+      // 초기 1회 + 주기적 폴링
+      refresh();
+      setInterval(refresh, POLL_MS);
+    </script>
+
+    <div>
+      <footer
+        class="d-flex flex-wrap justify-content-center align-items-center py-3 mt-4 border-top"
+      >
+        <p class="col-md-8 text-body-secondary text-center">
+          © 2024 Smart Network Service Lab. all rights reserved.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
